@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cita Previa Watcher</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <section class="ticket" id="ticket" aria-live="polite">
+      <div class="stub"><span>Turn</span><strong id="turn">0</strong></div>
+      <div class="ticket-body">
+        <p id="person"></p>
+        <h1 id="headline"></h1>
+        <p id="detail"></p>
+      </div>
+    </section>
+
+    <div class="actions" id="setup-actions">
+      <button class="primary" id="add" type="button">Add a person</button>
+    </div>
+    <div class="actions" id="watch-actions">
+      <button class="primary" id="toggle" type="button"></button>
+      <button id="check" type="button">Check now</button>
+    </div>
+    <div class="actions stacked" id="alert-actions">
+      <button class="primary" id="show" type="button">Go to the watcher tab</button>
+      <button id="booked" type="button">Booked</button>
+      <button id="missed" type="button">Not booked, keep watching</button>
+    </div>
+    <p class="error" id="message" role="status"></p>
+
+    <div class="choices">
+      <label class="field">
+        <span>Appointment for</span>
+        <select id="procedure"></select>
+      </label>
+      <fieldset>
+        <legend>Sign in</legend>
+        <div class="switch">
+          <label><input type="radio" name="entry" value="direct"><span>No certificate</span></label>
+          <label><input type="radio" name="entry" value="clave"><span>Cl@ve certificate</span></label>
+        </div>
+        <p class="hint" id="entry-hint"></p>
+      </fieldset>
+    </div>
+
+    <details>
+      <summary>Recent checks</summary>
+      <ol id="log"></ol>
+    </details>
+
+    <button class="link" id="options" type="button">People and settings</button>
+  </main>
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

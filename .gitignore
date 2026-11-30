@@ -1,0 +1,9 @@
+*.zip
+*.p12
+*.pfx
+*.pem
+*.log
+.env
+__pycache__/
+node_modules/
+tests/output/

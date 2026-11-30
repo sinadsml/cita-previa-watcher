@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>People and settings</title>
+  <link rel="icon" href="icons/48.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <section aria-labelledby="people-title">
+      <header>
+        <div>
+          <h1 id="people-title">People</h1>
+          <p class="hint">The watcher looks for one person at a time, starting with turn 1.</p>
+        </div>
+        <button class="primary" id="add" type="button">Add a person</button>
+      </header>
+      <p id="empty">Add the first person who needs an appointment.</p>
+      <ol id="people"></ol>
+    </section>
+
+    <aside aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings</h2>
+      <form id="settings" novalidate>
+        <label class="field">
+          <span>Province</span>
+          <select name="province"></select>
+          <span class="hint">Only Madrid has been tested.</span>
+        </label>
+        <label class="field">
+          <span>Minutes between checks</span>
+          <input name="intervalMin" type="number" min="5" max="120" step="1" required>
+          <span class="hint">At least 5, so the site is not overloaded.</span>
+        </label>
+        <label class="check"><input name="sound" type="checkbox"> Speak the alert out loud</label>
+        <label class="field">
+          <span>Phone alert topic (optional)</span>
+          <input name="ntfyTopic" autocomplete="off" spellcheck="false">
+          <span class="hint">Subscribe to this topic in the ntfy app. Anyone who knows its name can read the alerts, so make it long and random. Alerts never include personal details.</span>
+        </label>
+        <p class="error" id="settings-error" role="alert"></p>
+        <div class="buttons">
+          <button class="primary" type="submit">Save settings</button>
+          <button id="test" type="button">Send test alert</button>
+        </div>
+        <p class="hint" id="settings-status" role="status"></p>
+      </form>
+      <div class="privacy">
+        <h3>Your data</h3>
+        <p>Details are saved, unencrypted, only in this Chrome profile. They are entered only on the official appointment site.</p>
+        <button class="danger" id="reset" type="button">Delete all data</button>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="person-form" novalidate>
+      <h2 id="editor-title">Add a person</h2>
+      <div class="grid">
+        <label class="field wide">
+          <span>Full name</span>
+          <input name="name" autocomplete="off" required>
+          <span class="hint">Exactly as on their documents.</span>
+          <span class="error" data-for="name"></span>
+        </label>
+        <label class="field">
+          <span>NIE</span>
+          <input name="nie" autocomplete="off" spellcheck="false" required>
+          <span class="error" data-for="nie"></span>
+        </label>
+        <label class="field">
+          <span>Nationality</span>
+          <select name="nationality" required></select>
+          <span class="error" data-for="nationality"></span>
+        </label>
+        <label class="field">
+          <span>Phone (optional)</span>
+          <input name="phone" type="tel" autocomplete="off">
+          <span class="error" data-for="phone"></span>
+        </label>
+        <label class="field">
+          <span>Email (optional)</span>
+          <input name="email" type="email" autocomplete="off">
+          <span class="error" data-for="email"></span>
+        </label>
+        <label class="field">
+          <span>Birth year (optional)</span>
+          <input name="birthYear" inputmode="numeric" maxlength="4" autocomplete="off">
+          <span class="error" data-for="birthYear"></span>
+        </label>
+      </div>
+      <p class="hint">The site may send the confirmation code to this phone or email, so check both.</p>
+      <div class="buttons">
+        <button class="primary" type="submit">Save person</button>
+        <button id="cancel" type="button">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
