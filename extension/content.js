@@ -159,7 +159,11 @@
     return press("btnEnviar");
   }
 
-  if (path.includes("/acValidarEntrada")) {
+  // With Cl@ve this can already be the result page, where a button with the
+  // same id could belong to the booking itself.
+  const requestButton = byId("btnEnviar");
+  if (path.includes("/acValidarEntrada") &&
+      /solicitar\s+cita/i.test(requestButton?.value || requestButton?.innerText || "")) {
     if (!(await claim("request"))) {
       return noSlots ? send({ type: "noSlots" }) : fail("The site returned to the options page");
     }
@@ -171,10 +175,5 @@
   if (!context.steps.includes("identity")) return fail(`Unexpected page: ${path.split(";")[0]}`);
 
   fillContact(person);
-  return send({
-    type: "attention",
-    text: context.steps.includes("request")
-      ? "There may be an appointment. Continue in the watcher tab."
-      : "The site showed an unexpected page. Check the watcher tab."
-  });
+  return send({ type: "attention", text: "There may be an appointment. Check the watcher tab." });
 })();

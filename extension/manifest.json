@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Cita Previa Watcher",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Unofficial. Checks for Spanish immigration appointments in your own browser and alerts you. You solve the captcha and confirm.",
   "minimum_chrome_version": "120",
   "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },

@@ -73,7 +73,12 @@ class Site:
                     "<select id=txtPaisNac><option>Seleccionar<option>NIGERIA<option>NIGER</select>"
                     f"{captcha}<input type=button id=btnEnviar value=Aceptar onclick=\"{submit}\">")
         if path.endswith("/acValidarEntrada"):
-            self.query = parsed.query
+            self.query = parsed.query or self.query
+            if self.outcome == "clave-none":
+                return f"<h2>Información</h2>{NO_SLOTS}<input type=button id=btnSubmit value=Aceptar>"
+            if self.outcome == "clave-found":
+                return ("<input id=txtTelefonoCitado><input id=emailUNO><input id=emailDOS>"
+                        f"<input type=button id=btnEnviar value=Siguiente onclick=\"{go('/icpplustiem/booking')}\">")
             target = "/icpplustiem/acEntrada" if self.outcome == "form" else "/icpplustiem/acCitar"
             return f"<input type=button id=btnEnviar value='Solicitar Cita' onclick=\"{go(target)}\">"
         if path.endswith("/acCitar"):
@@ -207,6 +212,20 @@ def run():
         result = check(procedure="fingerprints", useClave=False)
         assert result["attention"] and not any(v.endswith("/acValidarEntrada") for v in site.visits)
         print("ok  captcha is left to the user")
+
+        site.reset(outcome="clave-none")
+        result = check(procedure="fingerprints", useClave=True)
+        assert result["last"]["kind"] == "none" and result["errors"] == 0, result["last"]
+        assert "request" not in result["check"]["steps"]
+        print("ok  Cl@ve result shown straight after the form")
+
+        site.reset(outcome="clave-found")
+        result = check(procedure="fingerprints", useClave=True)
+        assert result["attention"], result["last"]
+        ui.wait_for_timeout(2500)
+        assert "/icpplustiem/booking" not in site.visits
+        save({"attention": None})
+        print("ok  Cl@ve slot page raises an alert and is not submitted")
 
         site.reset(outcome="direct")
         result = check(procedure="fingerprints", useClave=True)
