@@ -1,10 +1,20 @@
 # Cita Previa Watcher
 
+> [!CAUTION]
+> **PERSONAL USE ONLY. COMMERCIAL USE IS PROHIBITED.**
+>
+> Without prior written permission, you may not:
+>
+> - use this software for a business or any commercial purpose
+> - sell or rent it, or charge for access to it
+> - offer paid appointment searches or bookings, or sell appointments
+> - redistribute it or include it in a commercial product or service
+>
+> **Unauthorised commercial use, sale or distribution will be subject to legal action.** Read the full [license](LICENSE).
+
 A Chrome extension that checks for Spanish immigration appointments (cita previa de extranjería) in your own browser and alerts you when one may be available.
 
 It does not solve captchas, choose a time slot or confirm an appointment. You do those steps yourself.
-
-> **Personal use only.** Commercial use, sale, paid booking services and the resale of appointments are prohibited. Unauthorised commercial use, sale or distribution will be subject to legal action. See the [license](LICENSE).
 
 This is an unofficial project. It is not affiliated with or endorsed by the Spanish government, the Policía Nacional or Cl@ve.
 
