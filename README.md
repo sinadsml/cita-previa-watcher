@@ -109,7 +109,7 @@ Never include a NIE, name, certificate or unredacted screenshot in a GitHub issu
 ## Limitations
 
 - Only Madrid has been tested. Other provinces may use different pages or procedure names.
-- The flow was worked out on the live site in November 2026. This release has only been tested against a local copy of that flow.
+- Version 1.0.1 was confirmed on the live site in November 2026 for fingerprint appointments in Madrid with Cl@ve, up to the "no appointments" result. Checks without a certificate and DGGM appointments have only been tested in this version against a local copy of the site.
 - The pages shown when a slot is available have not been seen on the live site. The phone and email fields there may not be filled in, so check every detail.
 - The site can change at any time and break the extension.
 
